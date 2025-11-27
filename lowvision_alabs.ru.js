@@ -160,24 +160,67 @@ var special = {
       }
     });
     
-    // Принудительно скрываем фоновые изображения через inline стили
+    // Принудительно скрываем фоновые изображения через inline стили (исключаем slick slider)
     if (!$special.images) {
       var allElements = document.querySelectorAll("*");
       allElements.forEach(function(el) {
+        // Пропускаем slick slider элементы
+        var isSlickElement = false;
+        // Проверяем классы
+        if (el.className && typeof el.className === "string" && el.className.indexOf("slick-") !== -1) {
+          isSlickElement = true;
+        }
+        // Проверяем атрибут data-slick
+        if (el.hasAttribute && el.hasAttribute("data-slick")) {
+          isSlickElement = true;
+        }
+        // Проверяем, находится ли элемент внутри slick-slider
+        if (el.closest && el.closest(".slick-slider")) {
+          // Внутри slick-slider пропускаем только функциональные элементы
+          if (el.className && typeof el.className === "string" && 
+              (el.className.indexOf("slick-arrow") !== -1 || 
+               el.className.indexOf("slick-prev") !== -1 || 
+               el.className.indexOf("slick-next") !== -1 || 
+               el.className.indexOf("slick-dots") !== -1)) {
+            isSlickElement = true;
+          }
+        }
+        
+        if (isSlickElement) {
+          return;
+        }
+        
         var bg = window.getComputedStyle(el).backgroundImage;
         if (bg && bg !== "none" && bg !== "initial" && bg !== "inherit") {
           el.dataset.originalBg = bg;
+          // Сохраняем только background-image, не трогаем background (может содержать размеры)
           el.style.backgroundImage = "none";
-          el.style.background = "none";
+          // Не меняем el.style.background, чтобы не затронуть width/height
         }
       });
     } else {
-      // Восстанавливаем фоновые изображения
+      // Восстанавливаем фоновые изображения (исключаем slick slider)
       var allElements = document.querySelectorAll("*");
       allElements.forEach(function(el) {
+        // Пропускаем slick slider элементы
+        var isSlickElement = false;
+        // Проверяем классы
+        if (el.className && typeof el.className === "string" && el.className.indexOf("slick-") !== -1) {
+          isSlickElement = true;
+        }
+        // Проверяем атрибут data-slick
+        if (el.hasAttribute && el.hasAttribute("data-slick")) {
+          isSlickElement = true;
+        }
+        
+        if (isSlickElement) {
+          return;
+        }
+        
         var originalBg = el.dataset.originalBg;
         if (originalBg) {
           el.style.backgroundImage = originalBg;
+          // Не восстанавливаем el.style.background, чтобы не затронуть width/height
           delete el.dataset.originalBg;
         }
       });
@@ -287,7 +330,10 @@ var special = {
         specialPanel.style.setProperty("width", "100%", "important");
         
         // Применяем стили к блокам внутри панели
-        var panelDivs = specialPanel.querySelectorAll("> div");
+        // Используем children вместо querySelectorAll с > селектором
+        var panelDivs = Array.prototype.slice.call(specialPanel.children).filter(function(el) {
+          return el.tagName === "DIV";
+        });
         panelDivs.forEach(function(div) {
           div.style.setProperty("display", "flex", "important");
           div.style.setProperty("flex-direction", "row", "important");
@@ -301,11 +347,20 @@ var special = {
         // Применяем стили к кнопкам
         var buttons = specialPanel.querySelectorAll("button");
         buttons.forEach(function(btn) {
+          // Проверяем, является ли кнопка цветовой кнопкой
+          var colorParent = btn.closest(".special-color");
+          var isColorButton = colorParent !== null;
+          
           btn.style.setProperty("display", "flex", "important");
           btn.style.setProperty("flex-direction", "column", "important");
           btn.style.setProperty("align-items", "center", "important");
           btn.style.setProperty("justify-content", "center", "important");
-          btn.style.setProperty("background", "transparent", "important");
+          
+          // Для цветовых кнопок не устанавливаем transparent, чтобы сохранить их фон из CSS
+          if (!isColorButton) {
+            btn.style.setProperty("background", "transparent", "important");
+          }
+          
           btn.style.setProperty("border", "2px solid currentColor", "important");
           btn.style.setProperty("min-width", "50px", "important");
           btn.style.setProperty("min-height", "50px", "important");
@@ -321,105 +376,88 @@ var special = {
       }
     }
     
+    // Применяем настройки перед привязкой обработчика
     special.Set();
     
-    // Обработчик кликов
+    // Обработчик кликов - используем прямое привязывание к кнопкам
+    // Привязываем обработчик после создания панели и применения стилей
     var specialEl = document.getElementById("special");
     if (specialEl) {
-      // Удаляем старый обработчик, если есть
-      var oldHandler = specialEl._clickHandler;
-      if (oldHandler) {
-        specialEl.removeEventListener("click", oldHandler);
+      // Удаляем старые обработчики, если есть
+      if (specialEl._clickHandlers) {
+        specialEl._clickHandlers.forEach(function(handler) {
+          if (handler.element && handler.handler) {
+            handler.element.removeEventListener("click", handler.handler);
+          }
+        });
       }
+      specialEl._clickHandlers = [];
       
-      // Создаем новый обработчик
-      var clickHandler = function(e) {
-          e.stopPropagation();
-          
-          // Находим кнопку, даже если клик по иконке внутри
-          var btn = e.target.closest("button");
-          if (!btn) {
-            // Если клик по иконке или её родителю
-            var icon = e.target.closest("i");
-            if (icon) {
-              btn = icon.closest("button");
+      // Находим все кнопки в панели и привязываем обработчики напрямую
+      var allButtons = specialEl.querySelectorAll("button");
+      
+      // Функция для обработки клика по кнопке
+      var processButtonClick = function(clickedBtn) {
+        if (!clickedBtn || clickedBtn.tagName !== "BUTTON") return;
+        
+        // Находим родительский div с классом special-*
+        var parent = null;
+        if (typeof clickedBtn.closest === "function") {
+          parent = clickedBtn.closest("div[class*='special-']");
+        } else {
+          var parentEl = clickedBtn.parentElement;
+          while (parentEl && parentEl !== specialEl && parentEl !== document.body) {
+            if (parentEl.tagName === "DIV" && parentEl.className && parentEl.className.indexOf("special-") !== -1) {
+              parent = parentEl;
+              break;
             }
-            // Если клик по span или другому элементу внутри кнопки
-            if (!btn) {
-              var clickTarget = e.target;
-              while (clickTarget && clickTarget !== specialEl) {
-                if (clickTarget.tagName === "BUTTON") {
-                  btn = clickTarget;
-                  break;
-                }
-                clickTarget = clickTarget.parentElement;
-              }
-            }
+            parentEl = parentEl.parentElement;
           }
-          if (!btn) return;
-          
-          var parent = btn.closest("div[class*='special-']");
-          if (!parent) return;
-          
-          var parentClass = parent.className || "";
-          
-          // Определяем тип из класса - сначала проверяем явные классы
-          var type = "";
-          if (parent.classList.contains("special-settings")) {
-            type = "settings";
-          } else if (parent.classList.contains("special-quit")) {
-            type = "quit";
-          } else if (parent.classList.contains("special-images")) {
-            type = "images";
-          } else if (parent.classList.contains("special-font-size")) {
-            type = "font-size";
-          } else if (parent.classList.contains("special-color")) {
-            type = "color";
-          } else if (parent.classList.contains("special-font-family")) {
-            type = "font-family";
-          } else if (parent.classList.contains("special-line-height")) {
-            type = "line-height";
-          } else if (parent.classList.contains("special-letter-spacing")) {
-            type = "letter-spacing";
-          } else {
-            // Пытаемся определить через регулярное выражение
-            var matches = parentClass.match(/special-([a-z-]+)/);
-            if (matches && matches[1]) {
-              type = matches[1];
-            }
+        }
+        
+        if (!parent) return;
+        
+        var parentClass = parent.className || "";
+        var type = "";
+        
+        // Определяем тип из класса
+        if (parent.classList.contains("special-settings")) {
+          type = "settings";
+        } else if (parent.classList.contains("special-quit")) {
+          type = "quit";
+        } else if (parent.classList.contains("special-images")) {
+          type = "images";
+        } else if (parent.classList.contains("special-font-size")) {
+          type = "font-size";
+        } else if (parent.classList.contains("special-color")) {
+          type = "color";
+        } else if (parent.classList.contains("special-font-family")) {
+          type = "font-family";
+        } else if (parent.classList.contains("special-line-height")) {
+          type = "line-height";
+        } else if (parent.classList.contains("special-letter-spacing")) {
+          type = "letter-spacing";
+        } else {
+          var matches = parentClass.match(/special-([a-z-]+)/);
+          if (matches && matches[1]) {
+            type = matches[1];
           }
-          
-          // Для кнопок в настройках используем data-type родителя
-          if (!type) {
-            var settingsParent = btn.closest("div[data-type]");
-            if (settingsParent) {
-              type = settingsParent.getAttribute("data-type");
-            }
-          }
-          
-          // Если тип не найден, проверяем классы кнопки напрямую
-          if (!type) {
-            if (btn.classList.contains("special-reset-btn")) {
-              type = "reset";
-            } else if (btn.classList.contains("special-close-btn")) {
-              type = "close";
-            }
-          }
-          
-          // Обработка специальных кнопок
-          if (btn.classList.contains("special-reset-btn")) {
-            special.Reset();
-            special.Set();
-            var settingsBody = document.getElementById("special-settings-body");
-            if (settingsBody) settingsBody.style.setProperty("display", "none", "important");
-            return;
-          }
-          
-          if (btn.classList.contains("special-close-btn")) {
-            var settingsBody = document.getElementById("special-settings-body");
-            if (settingsBody) settingsBody.style.setProperty("display", "none", "important");
-      return;
-    }
+        }
+        
+        // Обработка специальных кнопок
+        if (clickedBtn.classList.contains("special-reset-btn")) {
+          special.Reset();
+          special.Set();
+          var settingsBody = document.getElementById("special-settings-body");
+          if (settingsBody) settingsBody.style.setProperty("display", "none", "important");
+          return;
+        }
+        
+        if (clickedBtn.classList.contains("special-close-btn")) {
+          var settingsBody = document.getElementById("special-settings-body");
+          if (settingsBody) settingsBody.style.setProperty("display", "none", "important");
+          return;
+        }
         
         if (type) {
           var parentButtons = parent.querySelectorAll("button");
@@ -429,54 +467,54 @@ var special = {
           
           switch(type) {
             case "color":
-              $special.color = parseInt(btn.getAttribute("value"));
-              btn.classList.add("active");
+              $special.color = parseInt(clickedBtn.getAttribute("value"));
+              clickedBtn.classList.add("active");
               removeClassWild(document.documentElement, "special-color-*");
               removeClassWild(document.body, "special-color-*");
-              document.documentElement.classList.add("special-color-" + btn.getAttribute("value"));
-              document.body.classList.add("special-color-" + btn.getAttribute("value"));
+              document.documentElement.classList.add("special-color-" + clickedBtn.getAttribute("value"));
+              document.body.classList.add("special-color-" + clickedBtn.getAttribute("value"));
               special.Set();
               break;
               
             case "fontsize":
             case "font-size":
-              $special.font_size = parseInt(btn.getAttribute("value"));
-              btn.classList.add("active");
+              $special.font_size = parseInt(clickedBtn.getAttribute("value"));
+              clickedBtn.classList.add("active");
               removeClassWild(document.documentElement, "special-font-size-*");
-              document.documentElement.classList.add("special-font-size-" + btn.getAttribute("value"));
+              document.documentElement.classList.add("special-font-size-" + clickedBtn.getAttribute("value"));
               special.Set();
               break;
               
             case "fontfamily":
             case "font-family":
-              $special.font_family = parseInt(btn.getAttribute("value"));
-              btn.classList.add("active");
+              $special.font_family = parseInt(clickedBtn.getAttribute("value"));
+              clickedBtn.classList.add("active");
               removeClassWild(document.documentElement, "special-font-family-*");
-              document.documentElement.classList.add("special-font-family-" + btn.getAttribute("value"));
+              document.documentElement.classList.add("special-font-family-" + clickedBtn.getAttribute("value"));
               special.Set();
               break;
               
             case "lineheight":
             case "line-height":
-              $special.line_height = parseInt(btn.getAttribute("value"));
-              btn.classList.add("active");
+              $special.line_height = parseInt(clickedBtn.getAttribute("value"));
+              clickedBtn.classList.add("active");
               removeClassWild(document.documentElement, "special-line-height-*");
-              document.documentElement.classList.add("special-line-height-" + btn.getAttribute("value"));
+              document.documentElement.classList.add("special-line-height-" + clickedBtn.getAttribute("value"));
               special.Set();
               break;
               
             case "letterspacing":
             case "letter-spacing":
-              $special.letter_spacing = parseInt(btn.getAttribute("value"));
-              btn.classList.add("active");
+              $special.letter_spacing = parseInt(clickedBtn.getAttribute("value"));
+              clickedBtn.classList.add("active");
               removeClassWild(document.documentElement, "special-letter-spacing-*");
-              document.documentElement.classList.add("special-letter-spacing-" + btn.getAttribute("value"));
+              document.documentElement.classList.add("special-letter-spacing-" + clickedBtn.getAttribute("value"));
               special.Set();
               break;
               
             case "images":
               $special.images = $special.images ? 0 : 1;
-              btn.setAttribute("value", $special.images);
+              clickedBtn.setAttribute("value", $special.images);
               setCookie("special", $special, {path: "/"});
               special.ToggleImages();
               special.Set();
@@ -487,31 +525,10 @@ var special = {
               if (settingsBody) {
                 var currentDisplay = window.getComputedStyle(settingsBody).display;
                 if (currentDisplay === "none" || !currentDisplay) {
-                  // Используем setProperty с !important для переопределения CSS
                   settingsBody.style.setProperty("display", "block", "important");
-      } else {
+                } else {
                   settingsBody.style.setProperty("display", "none", "important");
                 }
-              }
-              e.preventDefault();
-              e.stopPropagation();
-              break;
-              
-            case "settingsclose":
-            case "settings-close":
-            case "close":
-              if (btn.classList.contains("special-close-btn")) {
-                var settingsBody = document.getElementById("special-settings-body");
-                if (settingsBody) settingsBody.style.setProperty("display", "none", "important");
-              }
-              break;
-              
-            case "reset":
-              if (btn.classList.contains("special-reset-btn")) {
-                special.Reset();
-                special.Set();
-                var settingsBody = document.getElementById("special-settings-body");
-                if (settingsBody) settingsBody.style.setProperty("display", "none", "important");
               }
               break;
               
@@ -520,15 +537,34 @@ var special = {
               break;
           }
         }
-        
-        e.preventDefault();
-        e.stopPropagation();
       };
       
-      // Сохраняем ссылку на обработчик
-      specialEl._clickHandler = clickHandler;
-      // Привязываем обработчик
-      specialEl.addEventListener("click", clickHandler);
+      // Привязываем обработчик напрямую к каждой кнопке
+      allButtons.forEach(function(btn) {
+        // Удаляем старые обработчики
+        btn.onclick = null;
+        if (btn._clickHandler) {
+          btn.removeEventListener("click", btn._clickHandler);
+        }
+        
+        // Создаем новый обработчик
+        var handler = function(e) {
+          if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+          processButtonClick(btn);
+          return false;
+        };
+        
+        // Привязываем через onclick и addEventListener для максимальной надежности
+        btn.onclick = handler;
+        btn.addEventListener("click", handler, true);
+        btn._clickHandler = handler;
+        
+        // Сохраняем ссылку
+        specialEl._clickHandlers.push({btn: btn, handler: handler});
+      });
     }
   }
 };
@@ -589,35 +625,33 @@ var $tpl = '<div id="special">' +
     '<h2>Настройки шрифта:</h2>' +
     '<div class="special-font-family">' +
       '<span>Выберите шрифт:</span> ' +
-      '<button value="1"><i>Arial</i></button> ' +
-      '<button value="2"><i>Times</i></button>' +
+      '<button value="1">Arial</button> ' +
+      '<button value="2">Times</button>' +
     '</div>' +
     '<div class="special-letter-spacing">' +
       '<span>Интервал между буквами (<em>Кернинг</em>):</span> ' +
-      '<button value="1"><i>Стандартный</i></button> ' +
-      '<button value="2"><i>Средний</i></button> ' +
-      '<button value="3"><i>Большой</i></button>' +
+      '<button value="1">Стандартный</button> ' +
+      '<button value="2">Средний</button> ' +
+      '<button value="3">Большой</button>' +
     '</div>' +
     '<div class="special-line-height">' +
       '<span>Интервал между строками:</span> ' +
-      '<button value="1"><i>Стандартный<br/>интервал</i></button> ' +
-      '<button value="2"><i>Полуторный<br/>интервал</i></button> ' +
-      '<button value="3"><i>Двойной<br/>интервал</i></button>' +
+      '<button value="1">Стандартный<br/>интервал</button> ' +
+      '<button value="2">Полуторный<br/>интервал</button> ' +
+      '<button value="3">Двойной<br/>интервал</button>' +
     '</div>' +
     '<h2>Выбор цветовой схемы:</h2>' +
     '<div class="special-color">' +
-      '<button value="1"><i>Черным<br/>по белому</i></button> ' +
-      '<button value="2"><i>Белым<br/>по черному</i></button> ' +
-      '<button value="3"><i>Темно-синим<br/>по голубому</i></button> ' +
-      '<button value="4"><i>Коричневым<br/>по бежевому</i></button> ' +
-      '<button value="5"><i>Зеленым<br/>по темно-коричневому</i></button>' +
+      '<button value="1">Черным<br/>по белому</button> ' +
+      '<button value="2">Белым<br/>по черному</button> ' +
+      '<button value="3">Темно-синим<br/>по голубому</button> ' +
+      '<button value="4">Коричневым<br/>по бежевому</button> ' +
+      '<button value="5">Зеленым<br/>по темно-коричневому</button>' +
     '</div>' +
     '<hr/>' +
-    '<div class="special-reset">' +
-      '<button class="special-reset-btn"><i>Параметры по умолчанию</i></button>' +
-    '</div>' +
-    '<div class="special-settings-close">' +
-      '<button class="special-close-btn"><i>Закрыть</i></button>' +
+    '<div class="special-actions">' +
+      '<button class="special-reset-btn">Параметры по умолчанию</button> ' +
+      '<button class="special-close-btn">Закрыть</button>' +
     '</div>' +
   '</div>' +
 '</div>';

@@ -1,11 +1,16 @@
 /* Иконки для кнопок - уникальные селекторы с префиксом #special */
-#special .special-images button i.icon-image:before {
-  content: "🖼";
+#special .special-images button i.icon-image:before,
+#special .special-settings button i.icon-settings:before,
+#special .special-quit button i.icon-close:before {
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
   line-height: 1;
+}
+
+#special .special-images button i.icon-image:before {
+  content: "🖼";
 }
 
 #special .special-images button[value="0"] i.icon-image:before {
@@ -14,20 +19,10 @@
 
 #special .special-settings button i.icon-settings:before {
   content: "⚙";
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  line-height: 1;
 }
 
 #special .special-quit button i.icon-close:before {
   content: "✕";
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  line-height: 1;
 }
 
 #special .special-images button i,
@@ -204,11 +199,23 @@ html.special-font-size-1 #special {
   font-size: 16px !important;
 }
 
+html.special-font-size-1 #special .special-panel button {
+  font-size: 16px !important;
+}
+
 html.special-font-size-2 #special {
   font-size: 20px !important;
 }
 
+html.special-font-size-2 #special .special-panel button {
+  font-size: 20px !important;
+}
+
 html.special-font-size-3 #special {
+  font-size: 32px !important;
+}
+
+html.special-font-size-3 #special .special-panel button {
   font-size: 32px !important;
 }
 
@@ -298,6 +305,16 @@ html.special-letter-spacing-3 #special {
   font-weight: bold !important;
   display: inline-block !important;
   white-space: nowrap !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  clear: none !important;
+  position: relative !important;
+  vertical-align: baseline !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  font-style: normal !important;
+  line-height: inherit !important;
 }
 
 #special .special-panel button {
@@ -308,7 +325,7 @@ html.special-letter-spacing-3 #special {
   padding: 8px 12px !important;
   border-radius: 5px !important;
   cursor: pointer !important;
-  font-size: inherit !important;
+  font-size: 16px !important; /* Явный размер вместо inherit для предотвращения исчезновения текста */
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -356,13 +373,9 @@ html.special-letter-spacing-3 #special {
   background: transparent !important;
 }
 
-/* Дополнительные правила для переопределения стилей сайта */
-#special .special-panel * {
-  box-sizing: border-box !important;
-}
-
+/* Кнопки внутри - вертикально для иконки и текста */
 #special .special-panel button {
-  flex-direction: column !important; /* Кнопки внутри - вертикально для иконки и текста */
+  flex-direction: column !important;
 }
 
 #special .special-font-size,
@@ -396,21 +409,6 @@ html.special-letter-spacing-3 #special {
 #special *::before,
 #special *::after {
   box-sizing: border-box !important;
-}
-
-/* Защита от стилей для span внутри панели */
-#special .special-panel > div > span {
-  display: inline-block !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  float: none !important;
-  clear: none !important;
-  position: relative !important;
-  vertical-align: baseline !important;
-  text-transform: none !important;
-  text-decoration: none !important;
-  font-style: normal !important;
-  line-height: inherit !important;
 }
 
 /* Кнопки размера шрифта - буква A разных размеров */
@@ -457,54 +455,21 @@ html.special-letter-spacing-3 #special {
   border-color: #90ee90 !important;
 }
 
-/* Активные кнопки в панели - как hover */
+/* Активные кнопки в панели - бордовая рамка */
 #special .special-panel button.active {
   transform: scale(1.05) !important;
   box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
-}
-
-/* Hover стили для активных кнопок панели */
-html.special-color-1 #special .special-panel button.active,
-html.special-color-1 #special .special-panel button.active:hover {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-}
-
-html.special-color-2 #special .special-panel button.active,
-html.special-color-2 #special .special-panel button.active:hover {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-html.special-color-3 #special .special-panel button.active,
-html.special-color-3 #special .special-panel button.active:hover {
-  background-color: #062042 !important;
-  color: #ffffff !important;
-}
-
-html.special-color-4 #special .special-panel button.active,
-html.special-color-4 #special .special-panel button.active:hover {
-  background-color: #5c4033 !important;
-  color: #ffffff !important;
-}
-
-html.special-color-5 #special .special-panel button.active,
-html.special-color-5 #special .special-panel button.active:hover {
-  background-color: #90ee90 !important;
-  color: #032a21 !important;
-}
-
-/* Иконки в активных кнопках - белый цвет (только для иконок с классами) */
-#special .special-panel button.active i.icon-image:before,
-#special .special-panel button.active i.icon-settings:before,
-#special .special-panel button.active i.icon-close:before {
-  color: #ffffff !important;
+  border-color: #8B0000 !important;
+  border-width: 3px !important;
 }
 
 
+/* Hover для всех кнопок панели - бордовая рамка */
 #special .special-panel button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  transform: scale(1.05) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
+  border-color: #8B0000 !important;
+  border-width: 3px !important;
 }
 
 /* Кнопки размера наследуют цвет из схемы */
@@ -512,17 +477,13 @@ html.special-color-5 #special .special-panel button.active:hover {
   color: inherit !important;
 }
 
-#special .special-font-size button:hover {
-  color: inherit !important;
-  background: transparent !important;
-  border-color: currentColor !important;
-}
-
-/* Активные кнопки размера шрифта - как hover */
+/* Hover и active для кнопок размера - бордовая рамка */
+#special .special-font-size button:hover,
 #special .special-font-size button.active {
   color: inherit !important;
   background: transparent !important;
-  border-color: currentColor !important;
+  border-color: #8B0000 !important;
+  border-width: 3px !important;
   transform: scale(1.05) !important;
   box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
 }
@@ -533,14 +494,22 @@ html.special-color-5 #special .special-panel button.active:hover {
   color: inherit !important;
 }
 
-/* Для цветовых кнопок иконки сохраняют цвет текста */
+/* Для цветовых кнопок hover - бордовая рамка */
 #special .special-color button:hover {
   color: inherit !important;
+  border-color: #8B0000 !important;
+  border-width: 3px !important;
 }
 
 #special .special-color button:hover i,
 #special .special-color button:hover i:before {
   color: inherit !important;
+}
+
+/* Активные цветовые кнопки - бордовая рамка */
+#special .special-color button.active {
+  border-color: #8B0000 !important;
+  border-width: 3px !important;
 }
 
 #special #special-settings-body {
@@ -570,11 +539,12 @@ html.special-color-1 #special #special-settings-body * {
   border-color: #000000 !important;
 }
 
+/* Кнопки в настройках наследуют цвет из схемы */
 html.special-color-1 #special #special-settings-body button {
   background: transparent !important;
-  border: 2px solid #000000 !important;
+  border: 2px solid currentColor !important;
   border-style: solid !important;
-  color: #000000 !important;
+  color: currentColor !important;
 }
 
 html.special-color-2 #special #special-settings-body {
@@ -589,9 +559,9 @@ html.special-color-2 #special #special-settings-body * {
 
 html.special-color-2 #special #special-settings-body button {
   background: transparent !important;
-  border: 2px solid #ffffff !important;
+  border: 2px solid currentColor !important;
   border-style: solid !important;
-  color: #ffffff !important;
+  color: currentColor !important;
 }
 
 html.special-color-3 #special #special-settings-body {
@@ -606,9 +576,9 @@ html.special-color-3 #special #special-settings-body * {
 
 html.special-color-3 #special #special-settings-body button {
   background: transparent !important;
-  border: 2px solid #062042 !important;
+  border: 2px solid currentColor !important;
   border-style: solid !important;
-  color: #062042 !important;
+  color: currentColor !important;
 }
 
 html.special-color-4 #special #special-settings-body {
@@ -623,9 +593,9 @@ html.special-color-4 #special #special-settings-body * {
 
 html.special-color-4 #special #special-settings-body button {
   background: transparent !important;
-  border: 2px solid #5c4033 !important;
+  border: 2px solid currentColor !important;
   border-style: solid !important;
-  color: #5c4033 !important;
+  color: currentColor !important;
 }
 
 html.special-color-5 #special #special-settings-body {
@@ -640,9 +610,9 @@ html.special-color-5 #special #special-settings-body * {
 
 html.special-color-5 #special #special-settings-body button {
   background: transparent !important;
-  border: 2px solid #90ee90 !important;
+  border: 2px solid currentColor !important;
   border-style: solid !important;
-  color: #90ee90 !important;
+  color: currentColor !important;
 }
 
 #special #special-settings-body h2 {
@@ -674,11 +644,23 @@ html.special-font-size-1 #special #special-settings-body {
   font-size: 14px !important;
 }
 
+html.special-font-size-1 #special #special-settings-body button {
+  font-size: 14px !important;
+}
+
 html.special-font-size-2 #special #special-settings-body {
   font-size: 18px !important;
 }
 
+html.special-font-size-2 #special #special-settings-body button {
+  font-size: 18px !important;
+}
+
 html.special-font-size-3 #special #special-settings-body {
+  font-size: 24px !important;
+}
+
+html.special-font-size-3 #special #special-settings-body button {
   font-size: 24px !important;
 }
 
@@ -726,18 +708,27 @@ html.special {
   font-family: Arial, "Helvetica Neue", Helvetica, sans-serif !important;
   /* Масштабируемая верстка - предотвращение горизонтальной прокрутки */
   overflow-x: hidden !important;
-  max-width: 100% !important;
+  /* Не ограничиваем max-width для html, чтобы не ломать верстку */
 }
 
 html.special body {
   overflow-x: hidden !important;
-  max-width: 100% !important;
+  /* Не ограничиваем max-width для body, чтобы не ломать верстку */
   box-sizing: border-box !important;
 }
 
 html.special * {
   box-sizing: border-box !important;
+}
+
+/* Ограничение ширины только для изображений и медиа-элементов, чтобы не ломать верстку */
+html.special img,
+html.special video,
+html.special iframe,
+html.special embed,
+html.special object {
   max-width: 100% !important;
+  height: auto !important;
 }
 
 /* Исключение для логотипа - требования не применяются */
@@ -748,46 +739,35 @@ html.special [class*="logo"] {
   max-width: none !important;
 }
 
-/* скрыть/показать изображения */
-html.special.special-images-0 img,
-html.special.special-images-off img { display: none !important; }
-html.special.special-images-0 *,
-html.special.special-images-off * { background-image: none !important; }
 
 /* адаптив */
 @media (max-width: 560px) {
-  .special-panel button { 
-    min-width: 45px; 
-    min-height: 45px; 
-    padding: 6px 8px;
-    font-size: 14px; 
+  #special .special-panel button { 
+    min-width: 40px !important; 
+    min-height: 40px !important; 
+    padding: 6px 8px !important;
+    font-size: 14px !important; 
   }
-  .special-font-size button[value="1"] {
-    font-size: 12px;
+  #special .special-panel button i {
+    font-size: 16px !important;
+    height: 18px !important;
   }
-  .special-font-size button[value="2"] {
-    font-size: 18px;
+  #special .special-panel button .button-label {
+    font-size: 9px !important;
   }
-  .special-font-size button[value="3"] {
-    font-size: 24px;
+  #special .special-font-size button[value="1"] {
+    font-size: 12px !important;
   }
-  body.special { margin-top: 110px; }
-}
-@media (max-width: 560px) {
-  .special-panel button { 
-    min-width: 40px; 
-    min-height: 40px; 
-    padding: 6px 8px;
-    font-size: 14px; 
+  #special .special-font-size button[value="2"] {
+    font-size: 18px !important;
   }
-  .special-panel button i {
-    font-size: 16px;
-    height: 18px;
+  #special .special-font-size button[value="3"] {
+    font-size: 24px !important;
   }
-  .special-panel button .button-label {
-    font-size: 9px;
+  body.special { 
+    margin-top: 110px !important; 
+    padding-top: 110px !important;
   }
-  body.special { margin-top: 110px; }
 }
 
 /* небольшой отступ страницы, чтобы панель не перекрывала контент */
@@ -936,15 +916,17 @@ body[class*="special-color"] a {
   font-weight: bold !important;
 }
 
-/* скрытие изображений и фоновых картинок */
+/* Скрытие изображений и фоновых картинок */
 html.special-images-0 img,
 html.special-images-off img,
 html.special-images-0 picture,
 html.special-images-off picture,
 html.special-images-0 svg,
-html.special-images-off svg { display: none !important; }
+html.special-images-off svg { 
+  display: none !important; 
+}
 
-/* Скрытие фоновых изображений - более специфичные правила */
+/* Скрытие фоновых изображений */
 html.special-images-0 *,
 html.special-images-off *,
 html.special-images-0 *::before,
@@ -953,6 +935,37 @@ html.special-images-0 *::after,
 html.special-images-off *::after {
   background-image: none !important;
   background: none !important;
+}
+
+/* Исключение для slick slider - восстанавливаем фоновые изображения */
+html.special-images-0 .slick-arrow,
+html.special-images-off .slick-arrow,
+html.special-images-0 .slick-prev,
+html.special-images-off .slick-prev,
+html.special-images-0 .slick-next,
+html.special-images-off .slick-next,
+html.special-images-0 .slick-dots,
+html.special-images-off .slick-dots,
+html.special-images-0 .slick-dots li,
+html.special-images-off .slick-dots li,
+html.special-images-0 [class*="slick-"],
+html.special-images-off [class*="slick-"],
+html.special-images-0 [data-slick],
+html.special-images-off [data-slick] {
+  background-image: revert !important;
+  background: revert !important;
+}
+
+html.special-images-0 .slick-arrow::before,
+html.special-images-off .slick-arrow::before,
+html.special-images-0 .slick-prev::before,
+html.special-images-off .slick-prev::before,
+html.special-images-0 .slick-next::before,
+html.special-images-off .slick-next::before,
+html.special-images-0 [class*="slick-"]::before,
+html.special-images-off [class*="slick-"]::before {
+  background-image: revert !important;
+  background: revert !important;
 }
 
 /* Дополнительно для элементов с inline стилями */
@@ -964,8 +977,6 @@ html.special-images-off [style*="background-image"] {
   background: none !important;
 }
 
-/* Дублирующиеся стили удалены - используются основные стили выше */
-
 #special #special-settings-body button {
   background: transparent !important;
   border: 2px solid currentColor !important;
@@ -975,74 +986,28 @@ html.special-images-off [style*="background-image"] {
   border-radius: 5px !important;
   cursor: pointer !important;
   margin: 5px !important;
-  font-size: inherit !important;
+  font-size: 15px !important; /* Явный размер вместо inherit для предотвращения исчезновения текста */
   transition: all 0.18s ease !important;
   font-weight: bold !important;
   box-shadow: none !important;
 }
 
-/* Hover для кнопок в настройках в зависимости от цветовой схемы */
-html.special-color-1 #special #special-settings-body button:hover {
-  background: #000000 !important;
-  color: #ffffff !important;
+/* Hover для кнопок в настройках - бордовая рамка */
+#special #special-settings-body button:hover {
+  border-color: #8B0000 !important;
+  border-width: 3px !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
 }
 
-html.special-color-2 #special #special-settings-body button:hover {
-  background: #ffffff !important;
-  color: #000000 !important;
-}
-
-html.special-color-3 #special #special-settings-body button:hover {
-  background: #062042 !important;
-  color: #ffffff !important;
-}
-
-html.special-color-4 #special #special-settings-body button:hover {
-  background: #5c4033 !important;
-  color: #ffffff !important;
-}
-
-html.special-color-5 #special #special-settings-body button:hover {
-  background: #90ee90 !important;
-  color: #032a21 !important;
-}
-
-/* Активные кнопки в настройках - как hover */
+/* Активные кнопки в настройках - бордовая рамка */
 #special #special-settings-body button.active {
   transform: scale(1.05) !important;
   font-weight: bold !important;
   filter: none !important;
-}
-
-/* Hover стили для активных кнопок в настройках */
-html.special-color-1 #special #special-settings-body button.active,
-html.special-color-1 #special #special-settings-body button.active:hover {
-  background: #000000 !important;
-  color: #ffffff !important;
-}
-
-html.special-color-2 #special #special-settings-body button.active,
-html.special-color-2 #special #special-settings-body button.active:hover {
-  background: #ffffff !important;
-  color: #000000 !important;
-}
-
-html.special-color-3 #special #special-settings-body button.active,
-html.special-color-3 #special #special-settings-body button.active:hover {
-  background: #062042 !important;
-  color: #ffffff !important;
-}
-
-html.special-color-4 #special #special-settings-body button.active,
-html.special-color-4 #special #special-settings-body button.active:hover {
-  background: #5c4033 !important;
-  color: #ffffff !important;
-}
-
-html.special-color-5 #special #special-settings-body button.active,
-html.special-color-5 #special #special-settings-body button.active:hover {
-  background: #90ee90 !important;
-  color: #032a21 !important;
+  border-color: #8B0000 !important;
+  border-width: 3px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
 }
 
 /* ========== Стили для форм - цвет не является способом передачи информации ========== */
@@ -1064,38 +1029,13 @@ html.special select {
 
 /* Стили для placeholder - обеспечиваем видимость */
 html.special input::placeholder,
-html.special textarea::placeholder {
-  color: inherit !important;
-  opacity: 0.7 !important;
-  font-size: inherit !important;
-  font-family: inherit !important;
-}
-
-/* Для старых браузеров */
+html.special textarea::placeholder,
 html.special input::-webkit-input-placeholder,
-html.special textarea::-webkit-input-placeholder {
-  color: inherit !important;
-  opacity: 0.7 !important;
-  font-size: inherit !important;
-  font-family: inherit !important;
-}
-
+html.special textarea::-webkit-input-placeholder,
 html.special input::-moz-placeholder,
-html.special textarea::-moz-placeholder {
-  color: inherit !important;
-  opacity: 0.7 !important;
-  font-size: inherit !important;
-  font-family: inherit !important;
-}
-
+html.special textarea::-moz-placeholder,
 html.special input:-ms-input-placeholder,
-html.special textarea:-ms-input-placeholder {
-  color: inherit !important;
-  opacity: 0.7 !important;
-  font-size: inherit !important;
-  font-family: inherit !important;
-}
-
+html.special textarea:-ms-input-placeholder,
 html.special input:-moz-placeholder,
 html.special textarea:-moz-placeholder {
   color: inherit !important;
@@ -1201,49 +1141,13 @@ html.special input[type="button"] {
   cursor: pointer !important;
 }
 
+/* Hover для всех кнопок на странице - бордовая рамка */
 html.special button:hover,
 html.special input[type="submit"]:hover,
 html.special input[type="button"]:hover {
-  /* При наведении меняем фон и текст местами для контраста */
-  background-color: currentColor !important;
-  /* Для белого фона - черный текст, для черного - белый */
-  color: var(--special-hover-text, inherit) !important;
-}
-
-/* Определяем цвет текста при hover в зависимости от цветовой схемы */
-html.special-color-1 button:hover,
-html.special-color-1 input[type="submit"]:hover,
-html.special-color-1 input[type="button"]:hover {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-}
-
-html.special-color-2 button:hover,
-html.special-color-2 input[type="submit"]:hover,
-html.special-color-2 input[type="button"]:hover {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-html.special-color-3 button:hover,
-html.special-color-3 input[type="submit"]:hover,
-html.special-color-3 input[type="button"]:hover {
-  background-color: #062042 !important;
-  color: #ffffff !important;
-}
-
-html.special-color-4 button:hover,
-html.special-color-4 input[type="submit"]:hover,
-html.special-color-4 input[type="button"]:hover {
-  background-color: #5c4033 !important;
-  color: #ffffff !important;
-}
-
-html.special-color-5 button:hover,
-html.special-color-5 input[type="submit"]:hover,
-html.special-color-5 input[type="button"]:hover {
-  background-color: #90ee90 !important;
-  color: #032a21 !important;
+  border-color: #8B0000 !important;
+  border-width: 3px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
 }
 
 /* Чекбоксы и радиокнопки - видимые без цвета */
