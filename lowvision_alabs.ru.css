@@ -131,6 +131,18 @@ html.special-color-5 #special .special-quit button i:before {
   touch-action: manipulation !important;
 }
 
+/* Убеждаемся, что все элементы внутри панели кликабельны */
+#special * {
+  pointer-events: auto !important;
+}
+
+/* Исключение для текстовых элементов - они не должны блокировать клики */
+#special span,
+#special i,
+#special .button-label {
+  pointer-events: none !important;
+}
+
 /* Применение цветовых схем к панели */
 html.special-color-1 #special {
   background: #ffffff !important;
@@ -289,7 +301,6 @@ html.special-letter-spacing-3 #special {
 }
 
 #special .special-panel button {
-  background: transparent !important;
   border: 2px solid currentColor !important;
   color: inherit !important;
   min-width: 50px !important;
@@ -334,6 +345,17 @@ html.special-letter-spacing-3 #special {
   -ms-user-select: none !important;
 }
 
+/* Фон transparent для всех кнопок, кроме цветовых */
+#special .special-font-size button,
+#special .special-images button,
+#special .special-settings button,
+#special .special-quit button,
+#special .special-font-family button,
+#special .special-line-height button,
+#special .special-letter-spacing button {
+  background: transparent !important;
+}
+
 /* Дополнительные правила для переопределения стилей сайта */
 #special .special-panel * {
   box-sizing: border-box !important;
@@ -344,7 +366,6 @@ html.special-letter-spacing-3 #special {
 }
 
 #special .special-font-size,
-#special .special-color,
 #special .special-images,
 #special .special-settings,
 #special .special-quit {
@@ -355,6 +376,19 @@ html.special-letter-spacing-3 #special {
   margin: 0 !important;
   padding: 0 !important;
   list-style: none !important;
+}
+
+/* Кнопки цветовых схем - по центру */
+#special .special-color {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  gap: 8px !important;
 }
 
 /* Защита от глобальных стилей сайта для всех элементов панели */
@@ -423,10 +457,50 @@ html.special-letter-spacing-3 #special {
   border-color: #90ee90 !important;
 }
 
+/* Активные кнопки в панели - как hover */
 #special .special-panel button.active {
-  border-width: 3px;
-  transform: scale(1.1);
+  transform: scale(1.05) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
 }
+
+/* Hover стили для активных кнопок панели */
+html.special-color-1 #special .special-panel button.active,
+html.special-color-1 #special .special-panel button.active:hover {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.special-color-2 #special .special-panel button.active,
+html.special-color-2 #special .special-panel button.active:hover {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.special-color-3 #special .special-panel button.active,
+html.special-color-3 #special .special-panel button.active:hover {
+  background-color: #062042 !important;
+  color: #ffffff !important;
+}
+
+html.special-color-4 #special .special-panel button.active,
+html.special-color-4 #special .special-panel button.active:hover {
+  background-color: #5c4033 !important;
+  color: #ffffff !important;
+}
+
+html.special-color-5 #special .special-panel button.active,
+html.special-color-5 #special .special-panel button.active:hover {
+  background-color: #90ee90 !important;
+  color: #032a21 !important;
+}
+
+/* Иконки в активных кнопках - белый цвет (только для иконок с классами) */
+#special .special-panel button.active i.icon-image:before,
+#special .special-panel button.active i.icon-settings:before,
+#special .special-panel button.active i.icon-close:before {
+  color: #ffffff !important;
+}
+
 
 #special .special-panel button:hover {
   transform: scale(1.05);
@@ -442,6 +516,15 @@ html.special-letter-spacing-3 #special {
   color: inherit !important;
   background: transparent !important;
   border-color: currentColor !important;
+}
+
+/* Активные кнопки размера шрифта - как hover */
+#special .special-font-size button.active {
+  color: inherit !important;
+  background: transparent !important;
+  border-color: currentColor !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
 }
 
 /* Иконки сохраняют свой цвет при hover */
@@ -477,39 +560,89 @@ html.special-letter-spacing-3 #special {
 }
 
 /* Применение цветовых схем к блоку настроек */
-html.special-color-1 #special #special-settings-body,
-html.special-color-1 #special #special-settings-body * {
+html.special-color-1 #special #special-settings-body {
   background: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.special-color-1 #special #special-settings-body * {
   color: #000000 !important;
   border-color: #000000 !important;
 }
 
-html.special-color-2 #special #special-settings-body,
-html.special-color-2 #special #special-settings-body * {
+html.special-color-1 #special #special-settings-body button {
+  background: transparent !important;
+  border: 2px solid #000000 !important;
+  border-style: solid !important;
+  color: #000000 !important;
+}
+
+html.special-color-2 #special #special-settings-body {
   background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.special-color-2 #special #special-settings-body * {
   color: #ffffff !important;
   border-color: #ffffff !important;
 }
 
-html.special-color-3 #special #special-settings-body,
-html.special-color-3 #special #special-settings-body * {
+html.special-color-2 #special #special-settings-body button {
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
+  border-style: solid !important;
+  color: #ffffff !important;
+}
+
+html.special-color-3 #special #special-settings-body {
   background: #4a90e2 !important;
+  color: #062042 !important;
+}
+
+html.special-color-3 #special #special-settings-body * {
   color: #062042 !important;
   border-color: #062042 !important;
 }
 
-html.special-color-4 #special #special-settings-body,
-html.special-color-4 #special #special-settings-body * {
+html.special-color-3 #special #special-settings-body button {
+  background: transparent !important;
+  border: 2px solid #062042 !important;
+  border-style: solid !important;
+  color: #062042 !important;
+}
+
+html.special-color-4 #special #special-settings-body {
   background: #f7f2e3 !important;
+  color: #5c4033 !important;
+}
+
+html.special-color-4 #special #special-settings-body * {
   color: #5c4033 !important;
   border-color: #5c4033 !important;
 }
 
-html.special-color-5 #special #special-settings-body,
-html.special-color-5 #special #special-settings-body * {
+html.special-color-4 #special #special-settings-body button {
+  background: transparent !important;
+  border: 2px solid #5c4033 !important;
+  border-style: solid !important;
+  color: #5c4033 !important;
+}
+
+html.special-color-5 #special #special-settings-body {
   background: #032a21 !important;
   color: #90ee90 !important;
+}
+
+html.special-color-5 #special #special-settings-body * {
+  color: #90ee90 !important;
   border-color: #90ee90 !important;
+}
+
+html.special-color-5 #special #special-settings-body button {
+  background: transparent !important;
+  border: 2px solid #90ee90 !important;
+  border-style: solid !important;
+  color: #90ee90 !important;
 }
 
 #special #special-settings-body h2 {
@@ -519,6 +652,21 @@ html.special-color-5 #special #special-settings-body * {
 
 #special #special-settings-body span {
   color: inherit !important;
+}
+
+/* Блок действий - кнопки в одну строку */
+#special #special-settings-body .special-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  margin: 20px 0 !important;
+  padding: 0 !important;
+}
+
+#special #special-settings-body .special-actions button {
+  margin: 0 !important;
 }
 
 /* Применение размеров шрифта к блоку настроек */
@@ -821,6 +969,7 @@ html.special-images-off [style*="background-image"] {
 #special #special-settings-body button {
   background: transparent !important;
   border: 2px solid currentColor !important;
+  border-style: solid !important;
   color: inherit !important;
   padding: 10px 20px !important;
   border-radius: 5px !important;
@@ -829,6 +978,7 @@ html.special-images-off [style*="background-image"] {
   font-size: inherit !important;
   transition: all 0.18s ease !important;
   font-weight: bold !important;
+  box-shadow: none !important;
 }
 
 /* Hover для кнопок в настройках в зависимости от цветовой схемы */
@@ -857,11 +1007,42 @@ html.special-color-5 #special #special-settings-body button:hover {
   color: #032a21 !important;
 }
 
+/* Активные кнопки в настройках - как hover */
 #special #special-settings-body button.active {
-  background: currentColor !important;
-  color: inherit !important;
-  border-color: currentColor !important;
-  filter: invert(1);
+  transform: scale(1.05) !important;
+  font-weight: bold !important;
+  filter: none !important;
+}
+
+/* Hover стили для активных кнопок в настройках */
+html.special-color-1 #special #special-settings-body button.active,
+html.special-color-1 #special #special-settings-body button.active:hover {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.special-color-2 #special #special-settings-body button.active,
+html.special-color-2 #special #special-settings-body button.active:hover {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.special-color-3 #special #special-settings-body button.active,
+html.special-color-3 #special #special-settings-body button.active:hover {
+  background: #062042 !important;
+  color: #ffffff !important;
+}
+
+html.special-color-4 #special #special-settings-body button.active,
+html.special-color-4 #special #special-settings-body button.active:hover {
+  background: #5c4033 !important;
+  color: #ffffff !important;
+}
+
+html.special-color-5 #special #special-settings-body button.active,
+html.special-color-5 #special #special-settings-body button.active:hover {
+  background: #90ee90 !important;
+  color: #032a21 !important;
 }
 
 /* ========== Стили для форм - цвет не является способом передачи информации ========== */
