@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестовая страница для версии для слабовидящих</title>
+    <link rel="stylesheet" href="lowvision_alabs.ru.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #555;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        
+        .test-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 5px;
+        }
+        
+        /* Фоновые изображения */
+        .bg-image-1 {
+            background-image: url('https://via.placeholder.com/800x400/4CAF50/FFFFFF');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 20px;
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .bg-image-2 {
+            background-image: url('https://via.placeholder.com/600x300/2196F3/FFFFFF');
+            background-size: cover;
+            background-position: center;
+            padding: 40px 20px;
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .bg-image-3 {
+            background-image: url('https://via.placeholder.com/500x250/FF9800/FFFFFF');
+            background-size: cover;
+            background-position: center;
+            padding: 50px 20px;
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .bg-pattern {
+            background-image: url('https://via.placeholder.com/200x200/E91E63/FFFFFF');
+            background-repeat: repeat;
+            padding: 30px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        /* Обычные изображения */
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .image-gallery img {
+            max-width: 300px;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .single-image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .single-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        
+        /* Кнопка активации */
+        #specialButton {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            z-index: 1000000;
+        }
+        
+        #specialButton:hover {
+            background: #45a049;
+        }
+        
+        .content-block {
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .card-with-bg {
+            background-image: url('https://via.placeholder.com/400x200/9C27B0/FFFFFF');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 30px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+        
+        .hero-section {
+            background-image: url('https://via.placeholder.com/1200x400/00BCD4/FFFFFF');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 40px;
+            text-align: center;
+            color: white;
+            border-radius: 5px;
+            margin: 30px 0;
+        }
+        
+        .hero-section h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <button id="specialButton">Версия для слабовидящих</button>
+    
+    <div class="container">
+        <h1>Тестовая страница для версии для слабовидящих</h1>
+        
+        <div class="content-block">
+            <p>Эта страница создана для тестирования функционала версии для слабовидящих. 
+            Нажмите кнопку "Версия для слабовидящих" в правом верхнем углу, чтобы активировать панель настроек.</p>
+        </div>
+        
+        <h2>1. Обычные изображения (img теги)</h2>
+        <div class="test-section">
+            <h3>Одиночное изображение</h3>
+            <div class="single-image">
+                <img src="https://via.placeholder.com/800x400/FF5722/FFFFFF" alt="Тестовое изображение 1">
+                <p>Описание изображения: это тестовое изображение для проверки скрытия картинок</p>
+            </div>
+            
+            <h3>Галерея изображений</h3>
+            <div class="image-gallery">
+                <img src="https://via.placeholder.com/300x200/3F51B5/FFFFFF" alt="Изображение 1">
+                <img src="https://via.placeholder.com/300x200/009688/FFFFFF" alt="Изображение 2">
+                <img src="https://via.placeholder.com/300x200/F44336/FFFFFF" alt="Изображение 3">
+                <img src="https://via.placeholder.com/300x200/FFC107/FFFFFF" alt="Изображение 4">
+            </div>
+            
+            <h3>Изображение в тексте</h3>
+            <p>Это абзац текста с изображением внутри. 
+            <img src="https://via.placeholder.com/200x150/795548/FFFFFF" alt="Встроенное изображение" style="vertical-align: middle; margin: 0 10px;">
+            Продолжение текста после изображения.</p>
+        </div>
+        
+        <h2>2. Фоновые изображения (background-image)</h2>
+        <div class="test-section">
+            <h3>Фоновое изображение на блоке 1</h3>
+            <div class="bg-image-1">
+                <h3>Текст поверх фонового изображения</h3>
+                <p>Этот блок имеет фоновое изображение. При отключении изображений фон должен исчезнуть.</p>
+            </div>
+            
+            <h3>Фоновое изображение на блоке 2</h3>
+            <div class="bg-image-2">
+                <h3>Еще один блок с фоном</h3>
+                <p>Разные размеры и цвета фоновых изображений для тестирования.</p>
+            </div>
+            
+            <h3>Фоновое изображение на блоке 3</h3>
+            <div class="bg-image-3">
+                <h3>Третий блок с фоном</h3>
+                <p>Проверка работы с несколькими фоновыми изображениями.</p>
+            </div>
+            
+            <h3>Повторяющийся фон (pattern)</h3>
+            <div class="bg-pattern">
+                <h3>Блок с повторяющимся фоном</h3>
+                <p>Этот блок использует повторяющееся фоновое изображение (pattern).</p>
+            </div>
+        </div>
+        
+        <h2>3. Hero секция с фоновым изображением</h2>
+        <div class="test-section">
+            <div class="hero-section">
+                <h1>Главная секция</h1>
+                <p>Это большая секция с фоновым изображением, обычно используется для главных баннеров сайта.</p>
+            </div>
+        </div>
+        
+        <h2>4. Карточки с фоновыми изображениями</h2>
+        <div class="test-section">
+            <div class="card">
+                <h3>Обычная карточка</h3>
+                <p>Эта карточка не имеет фонового изображения, только обычный белый фон.</p>
+            </div>
+            
+            <div class="card-with-bg">
+                <h3>Карточка с фоновым изображением</h3>
+                <p>Эта карточка имеет фоновое изображение, которое должно скрываться при отключении изображений.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Еще одна обычная карточка</h3>
+                <p>Для сравнения с карточкой, имеющей фон.</p>
+            </div>
+        </div>
+        
+        <h2>5. Текстовый контент для тестирования</h2>
+        <div class="test-section">
+            <p>Этот раздел содержит только текст для проверки работы настроек шрифта, размера, межстрочного интервала и цветовых схем.</p>
+            
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            
+            <h3>Заголовок третьего уровня</h3>
+            <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+            
+            <ul>
+                <li>Первый элемент списка</li>
+                <li>Второй элемент списка</li>
+                <li>Третий элемент списка</li>
+            </ul>
+            
+            <ol>
+                <li>Нумерованный элемент 1</li>
+                <li>Нумерованный элемент 2</li>
+                <li>Нумерованный элемент 3</li>
+            </ol>
+            
+            <p><a href="#">Это ссылка для тестирования</a> - проверьте, как она выглядит в разных цветовых схемах.</p>
+        </div>
+        
+        <h2>6. Комбинированный контент</h2>
+        <div class="test-section">
+            <div class="bg-image-1" style="margin-bottom: 20px;">
+                <h3>Блок с фоном и изображением внутри</h3>
+                <img src="https://via.placeholder.com/400x200/FFFFFF/000000" alt="Изображение на фоне" style="max-width: 100%; border-radius: 5px;">
+                <p>Этот блок содержит и фоновое изображение, и обычное изображение внутри.</p>
+            </div>
+            
+            <div class="content-block">
+                <h3>Обычный контент-блок</h3>
+                <p>Этот блок не имеет фонового изображения, но содержит обычное изображение:</p>
+                <img src="https://via.placeholder.com/600x300/673AB7/FFFFFF" alt="Изображение в контенте" style="max-width: 100%; margin: 15px 0;">
+                <p>Текст после изображения для проверки читаемости.</p>
+            </div>
+        </div>
+        
+        <h2>7. Формы для тестирования (цвет не передает информацию)</h2>
+        <div class="test-section">
+            <form style="max-width: 600px; margin: 20px 0;">
+                <div style="margin-bottom: 15px;">
+                    <label for="name">Имя (обязательное поле):</label>
+                    <input type="text" id="name" name="name" required style="width: 100%; padding: 10px; margin-top: 5px;">
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" style="width: 100%; padding: 10px; margin-top: 5px;">
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <label for="message">Сообщение:</label>
+                    <textarea id="message" name="message" rows="4" style="width: 100%; padding: 10px; margin-top: 5px;"></textarea>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <label>
+                        <input type="checkbox" name="agree" required>
+                        Согласен с условиями (обязательно)
+                    </label>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <label>Выберите вариант:</label><br>
+                    <label><input type="radio" name="option" value="1"> Вариант 1</label><br>
+                    <label><input type="radio" name="option" value="2"> Вариант 2</label><br>
+                    <label><input type="radio" name="option" value="3"> Вариант 3</label>
+                </div>
+                
+                <button type="submit" style="padding: 12px 24px; font-size: 16px; cursor: pointer;">Отправить</button>
+                <input type="button" value="Отмена" style="padding: 12px 24px; font-size: 16px; cursor: pointer; margin-left: 10px;">
+            </form>
+        </div>
+        
+        <h2>8. Изображения с alt текстом</h2>
+        <div class="test-section">
+            <p>Изображение с описательным alt текстом:</p>
+            <img src="https://via.placeholder.com/400x200/FF5722/FFFFFF" alt="Красное тестовое изображение с белым текстом для проверки альтернативного текста" style="max-width: 100%; margin: 15px 0;">
+            
+            <p>Изображение без alt (будет скрыто при отключении изображений):</p>
+            <img src="https://via.placeholder.com/400x200/3F51B5/FFFFFF" style="max-width: 100%; margin: 15px 0;">
+            
+            <p>Логотип (исключение из правил):</p>
+            <img src="https://via.placeholder.com/200x100/000000/FFFFFF" alt="логотип компании" class="logo" style="max-width: 100%; margin: 15px 0;">
+        </div>
+    </div>
+    
+    <script src="lowvision_alabs.ru.js"></script>
+</body>
+</html>
